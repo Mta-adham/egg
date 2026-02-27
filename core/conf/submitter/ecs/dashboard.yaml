@@ -1,0 +1,14 @@
+region_name: "eu-west-1"
+cluster_name: "arn:aws:ecs:eu-west-1:739526891852:cluster/omegga_dev"
+task_definition: "eggseer_dashboard:2"
+subnets:
+  - "subnet-0fddcb1b66c6912c9"
+  - "subnet-0d7a44ce0d4fa10b4"
+  - "subnet-0ba503b8d01fe0417"
+security_groups:
+  - "sg-04996d400ffa4028b"
+awslogs_group: "/ecs/eggseer_prediction"
+awslogs_stream_prefix: "ecs"
+container_name: "eggseer-dashboard"
+launchType: "FARGATE"
+assignPublicIp: true

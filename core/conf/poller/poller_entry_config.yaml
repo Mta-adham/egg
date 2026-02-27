@@ -1,0 +1,20 @@
+
+
+hydra:
+    run:
+        dir: .
+    job_logging:
+        version: 1
+        disable_existing_loggers: false
+        loggers:
+            core:
+                level: DEBUG
+        root:
+            level: INFO
+
+
+
+
+batches:
+  - 73
+s3_dir: "s3://omegga-processed-data/data/{batch}/relative_transmission"

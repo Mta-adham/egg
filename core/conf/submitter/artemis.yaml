@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - ecs: artemis
+  - task: base
+  - ecr_pusher: artemis
+
+push: true
+follow_log: true

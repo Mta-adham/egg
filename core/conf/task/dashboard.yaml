@@ -1,0 +1,11 @@
+defaults:
+  - base
+  - _self_
+
+task_name: dashboard
+command:
+  - uv
+  - run
+  - streamlit
+  - run
+  - core/app/main.py

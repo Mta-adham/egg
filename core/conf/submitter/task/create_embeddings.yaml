@@ -1,0 +1,5 @@
+task_name: create_embeddings
+command:
+  - "-u"
+  - "-m"
+  - "core.runs.analysis.create_embeddings"

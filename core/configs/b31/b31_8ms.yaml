@@ -1,0 +1,3 @@
+# Fixed parameters
+batch: 31
+integration_time_ms: 8

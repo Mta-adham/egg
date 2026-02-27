@@ -1,0 +1,7 @@
+batch: 32
+data_path: omegga-processed-data/data/${batch}/processed_batch_info_data_complete/
+filter_is_no_measurement: false
+egg_breed: null
+filter_nonzero_offset_error: null
+integration_time_ms: ???
+label_exist: true

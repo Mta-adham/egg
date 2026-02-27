@@ -1,0 +1,11 @@
+boto3
+gspread
+ipykernel
+ipython
+ipywidgets
+nbformat
+notebook
+oauth2client
+plotly
+pre_commit
+python-semantic-release

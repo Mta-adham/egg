@@ -1,0 +1,76 @@
+data_module:
+    data_module_name: EggXarrayDataModule
+    data_module_kwargs:
+        source_configs:
+            - b34_8ms_avgteflon
+            - b35_8ms_avgteflon
+            - b36_8ms_avgteflon
+            - b37_8ms_avgteflon
+            - b40_8ms_avgteflon
+            - b41_8ms_avgteflon
+            - b42_8ms_DKW_avgteflon
+            - b42_8ms_LSL_CLASSIC_avgteflon
+            - b43_8ms_LSL_CLASSIC_zero_avgteflon
+            - b44_8ms_SANDY_zero_avgteflon
+            - b65_8ms_avgteflon
+            - b66_8ms_avgteflon
+            - b67_8ms_avgteflon
+            - b68_8ms_avgteflon
+            - b70_8ms_avgteflon
+            - b72_8ms_avgteflon
+            - b73_8ms_avgteflon
+            - b75_8ms_avgteflon
+        target_configs:
+            - b87_30ms_avgteflon
+            # - b70_8ms_avgteflon
+            # - b72_8ms_avgteflon
+            # - b73_8ms_avgteflon
+            # - b75_8ms_avgteflon
+            # - b42_8ms_LSL_CLASSIC_avgteflon
+            # - b43_8ms_LSL_CLASSIC_zero_avgteflon
+            # - b44_8ms_SANDY_zero_avgteflon
+            # - b65_8ms_avgteflon
+            # - b34_8ms_avgteflon
+            # - b35_8ms_avgteflon
+            # - b66_8ms_avgteflon
+            # - b67_8ms_avgteflon
+            # - b68_8ms_avgteflon
+        norm_axis: [0]
+        batch_size: 64
+        num_workers: 8
+        ts_config_kwargs:
+            t_start_day: 4.5
+            t_end_day: 10.5
+            t_step_hour: 3
+
+model:
+    model_name: LitDaniel
+    load_pretrained_path: null
+    load_pretrained_path_type: wandb
+    model_kwargs:
+        lr: 1e-3
+        weight_decay: 0.0
+        T: 49  # 21 for EARLY, or 49 for FULL
+        W: 216
+        lr_epoch_step: 50
+        seed: 0
+
+logger:
+    project: TransformerLOBO
+    run_name: "b87_30ms"
+    model_tag: "hoi_lr"
+    scripts_to_save:
+        litmodule_code_path: "core/DL/litmodules/lit_daniel.py"
+        model_code_path: "core/DL/networks/logistic_regressions.py"
+        trainer_config_path: "core/conf/DL/trainer/daniel.yaml"
+    log_model: true  # true, false or "all": log every epoch
+    extra_configs:
+        Architecture: "Daniel"
+        # target_domain: b68_8ms_avgteflon
+
+lit_trainer:
+    accelerator: gpu
+    max_epochs: 500
+    log_every_n_steps: 10
+    gradient_clip_val: 1.0
+    gradient_clip_algorithm: norm

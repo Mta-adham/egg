@@ -1,0 +1,22 @@
+defaults:
+  - base
+  - _self_
+
+
+task_name: train_context_transformer_brown_NoMax
+
+command:
+  - "-m"
+  - "core.DL.train"
+  # - "--multirun"
+  # - "trainer=patchy"
+  # - "trainer=daniel"
+  # - "trainer=bvae"
+  # - "trainer=transformer"
+  - "trainer=context_transformer"
+  # - "trainer.modWel.model_kwargs.seed=0,1,2"
+  - "trainer.lit_trainer.accelerator=cpu"
+  # - "trainer.logger.run_name=test2"
+  # - "trainer.lit_trainer.max_epochs=10"
+  - "lobo=true"
+  # - "lobo=false"

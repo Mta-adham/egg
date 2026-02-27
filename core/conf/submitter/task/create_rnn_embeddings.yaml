@@ -1,0 +1,5 @@
+task_name: create_rnn_embeddings
+command:
+  - "-u"
+  - "-m"
+  - "core.runs.analysis.create_rnn_embeddings"

@@ -1,0 +1,14 @@
+region_name: "eu-west-1"
+cluster_name: "arn:aws:ecs:eu-west-1:739526891852:cluster/omegga_dev"
+task_definition: "eggseer_prediction:40"  # 34 for 60 GB, 38 for 120 GB
+subnets:
+  - "subnet-0fddcb1b66c6912c9"
+  - "subnet-0d7a44ce0d4fa10b4"
+  - "subnet-0ba503b8d01fe0417"
+security_groups:
+  - "sg-0afe08cdf0c4be54e"
+awslogs_group: "/ecs/eggseer_prediction"
+awslogs_stream_prefix: "ecs"
+container_name: "eggseer"
+launchType: "FARGATE"
+assignPublicIp: true

@@ -1,0 +1,8 @@
+batch: 43
+data_path: omegga-processed-data/data/${batch}/relative_transmission/
+filter_is_no_measurement: true
+egg_breed: LSL_CLASSIC
+integration_time_ms: ???
+filter_nonzero_offset_error: zero
+label_exist: true
+select: null

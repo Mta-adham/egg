@@ -1,0 +1,13 @@
+task_name: dashboard
+command:
+  - "streamlit"
+  - "run"
+  - "core/app/main.py"
+  - "--server.port=8501"
+  - "--server.address=0.0.0.0"
+  - "--server.headless=true"
+  - "--server.enableCORS=false"
+  - "--server.enableXsrfProtection=false"
+  # - "--"
+  # - "--csv-path"
+  # - "s3://omegga-sexed-data/prediction_results/51/b51_8ms/result_table_adjusted.csv"

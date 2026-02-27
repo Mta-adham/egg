@@ -1,0 +1,17 @@
+defaults:
+    - _self_
+    - trainer: base
+
+lobo: true
+
+hydra:
+    run:
+        dir: .
+    job_logging:
+        version: 1
+        disable_existing_loggers: false
+        loggers:
+            core:
+                level: DEBUG
+        root:
+            level: INFO

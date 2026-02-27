@@ -1,0 +1,5 @@
+account_id: "739526891852"
+region: "eu-west-1"
+repo_name: "eggseer-workflow-poller"
+tag: "hoi-dev"
+dockerfile_pth: "docker_images/eggseer-workflow-poller/Dockerfile"

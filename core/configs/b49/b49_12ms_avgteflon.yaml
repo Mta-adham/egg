@@ -1,0 +1,4 @@
+avgteflon_denoising: true
+integration_time_ms: 12
+max_auc: 1000
+min_auc: 1

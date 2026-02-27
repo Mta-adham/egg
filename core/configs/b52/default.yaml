@@ -1,0 +1,8 @@
+batch: 52
+filter_is_no_measurement: true
+filter_nonzero_offset_error: null
+data_path: omegga-processed-data/data/${batch}/relative_transmission/
+egg_breed: DKW
+integration_time_ms: ???
+label_exist: false
+select: null

@@ -1,0 +1,6 @@
+task_name: artemis_runner
+command:
+  # - "artemis-runner"
+  - "/bin/bash"
+  - "-lc"
+  - "printf '\n' | /app/artemis-tools-3.1.1/venv/bin/artemis-runner"

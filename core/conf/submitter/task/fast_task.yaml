@@ -1,0 +1,11 @@
+defaults:
+  - base
+  - _self_
+
+
+task_name: fast_task
+
+command:
+  - "-m"
+  - "core.runs.reusable.fast_task"
+  # - "core.time_series.peak_finder"

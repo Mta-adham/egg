@@ -1,0 +1,4 @@
+batch: 44
+egg_breed: "SANDY"
+integration_time_ms: 8
+filter_nonzero_offset_error: "zero"

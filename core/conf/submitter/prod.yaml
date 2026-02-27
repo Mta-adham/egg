@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - ecs: prod
+  - task: base
+  - ecr_pusher: prod
+
+push: true
+follow_log: true

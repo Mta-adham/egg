@@ -1,0 +1,32 @@
+data_module:
+  data_module_name: ???
+  data_module_kwargs:
+    source_configs: ???
+    target_configs: ???
+    reprocess: false
+    forced_reload: false
+    norm_axis: [0]
+    batch_size: 64
+    num_workers: 0
+    ts_config_kwargs: {}
+
+model:
+  model_name: ???
+  lr: 2e-4
+  weight_decay: 0.1
+  model_kwargs: ???
+
+logger:
+  base_log_dir: s3://omegga-testdata/DL/all_logs
+  experiment: ???
+  model_tag: ""
+  log_name: ${model.model_name}-${logger.model_tag}_lr=${model.lr}_alpha=${model.weight_decay}
+  log_dir: ${logger.base_log_dir}/${logger.experiment}
+
+
+lit_trainer:
+  accelerator: cpu
+  max_epochs: 800
+  log_every_n_steps: 10
+  gradient_clip_val: 1.0
+  gradient_clip_algorithm: norm

@@ -1,0 +1,83 @@
+data_module:
+    data_module_name: PredEmbedDataModule
+    data_module_kwargs:
+        source_configs:
+            - b34_8ms_avgteflon
+            # - b35_8ms_avgteflon
+            # - b36_8ms_avgteflon
+            # - b37_8ms_avgteflon
+            # - b40_8ms_avgteflon
+            # - b41_8ms_avgteflon
+            # - b42_8ms_DKW_avgteflon
+            # - b42_8ms_LSL_CLASSIC_avgteflon
+            # - b43_8ms_LSL_CLASSIC_zero_avgteflon
+            # - b44_8ms_SANDY_zero_avgteflon
+            # - b65_8ms_avgteflon
+            # - b66_8ms_avgteflon
+            # - b67_8ms_avgteflon
+            # - b68_8ms_avgteflon
+            # - b70_8ms_avgteflon
+
+        target_configs:
+            # - "b34_8ms_avgteflon"  # DKW, FULL
+            - "b35_8ms_avgteflon"  # DKW, FULL
+            # - "b42_8ms_LSL_CLASSIC_avgteflon"  # LSL, FULL
+            # - "b43_8ms_LSL_CLASSIC_zero_avgteflon"  # LSL, FULL
+            # - "b44_8ms_SANDY_zero_avgteflon"  # SANDY, FULL
+            # - "b65_8ms_avgteflon"  # SANDY, FULL
+            # - "b66_8ms_avgteflon"  # VALO, FULL
+            # - "b67_8ms_avgteflon"  # VALO, FULL
+            # - "b68_8ms_avgteflon"  # DKW, FULL
+            # - "b70_8ms_avgteflon"  # DKW, FULL
+        reprocess: false
+        forced_reload: false
+        norm_axis: [0]
+        batch_size: 64
+        num_workers: 8
+        pred_ts_config_kwargs:
+            t_start_day: 4.5 # 4.5
+            t_end_day: 10.5 # 10.5
+            t_step_hour: 3
+        embed_ts_config_kwargs:
+            t_start_day: 4.3
+            t_end_day: 6.8
+            t_step_hour: 3
+
+model:
+    model_name: LitPatchFiLMLR
+    model_kwargs:
+        lr: 1e-3
+        weight_decay: 0.0
+        T: 49  # 21 for EARLY, or 49 for FULL
+        W: 216
+        latent_dim: 128
+        context_dim: 16
+        C: 2
+        H_patches: 3
+        W_patches: 7
+        nonlinear_context: true
+        dropout_p: 0.4
+        lr_epoch_step: 50
+        seed: 0
+        bvae_chkpt_path: "s3://omegga-deep-learning/all_logs/Recon/UnlabeledEmbeddings/From32to74_AvgTeflon_LitBVAE_Latent128_Beta1e-03_BCE0e+00_lr=2e-04_alpha=1e-01_seed=0/version_0/checkpoints/epoch=499-step=1487000.ckpt"
+        chkpt_path_type: "s3"
+
+
+
+logger:
+    project: hoi_test
+    model_tag: "conv1x1"
+    litmodule_code_path: "core/DL/litmodules/lit_patchfilm_lr.py"
+    model_code_path: "core/DL/litmodules/lit_patchfilm_lr.py"
+    trainer_config_path: "core/conf/DL/trainer/patchy_eval.yaml"
+    log_model: true  # true, false or "all": log every epoch
+    extra_configs:
+        Architecture: "Patchy"
+
+
+lit_trainer:
+    accelerator: gpu
+    max_epochs: 500
+    log_every_n_steps: 10
+    gradient_clip_val: 1.0
+    gradient_clip_algorithm: norm

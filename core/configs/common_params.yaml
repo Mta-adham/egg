@@ -1,0 +1,12 @@
+max_inc_days: 13
+trim_auc_start_nm: 400
+trim_auc_end_nm: 800
+min_auc: 32
+max_auc: 795
+min_number_of_measurements: 2
+skip_transmission_filter: false
+select: null
+select_trolleys: null
+wl_axis_min_nm: 510
+wl_axis_max_nm: 725
+avgteflon_denoising: true

@@ -1,0 +1,4 @@
+batch: 43
+egg_breed: "LSL_CLASSIC"
+integration_time_ms: 8
+filter_nonzero_offset_error: "zero"

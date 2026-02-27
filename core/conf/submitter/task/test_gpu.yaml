@@ -1,0 +1,4 @@
+task_name: test_gpu
+command:
+  - -m
+  - core.runs.reusable.test_gpu

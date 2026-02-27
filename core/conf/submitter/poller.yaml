@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - ecs: workflow_poller
+  - task: test_gpu
+  - ecr_pusher: workflow_poller
+
+push: true
+follow_log: true

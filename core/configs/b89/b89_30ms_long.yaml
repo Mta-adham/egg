@@ -1,0 +1,8 @@
+avgteflon_denoising: true
+batch: 89
+integration_time_ms: 30.0
+max_auc: 1000
+min_auc: 1
+data_path: omegga-sexed-data/custom_data/${batch}/relative_transmission/
+wl_axis_min_nm: 400
+wl_axis_max_nm: 800

@@ -1,0 +1,5 @@
+task_name: check_data
+command:
+  - "-u"
+  - "-m"
+  - "core.runs.reusable.check_data"

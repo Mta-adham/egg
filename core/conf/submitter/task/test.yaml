@@ -1,0 +1,7 @@
+defaults:
+  - base
+  - _self_
+task_name: "test"
+command:
+  - "-m"
+  - "core.runs.one_off.plot_max_teflons"

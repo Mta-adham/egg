@@ -1,0 +1,5 @@
+task_name : "prediction_pipeline_test"
+command:
+  - "-u"
+  - "-m"
+  - "core.prediction.prediction_pipeline_test"

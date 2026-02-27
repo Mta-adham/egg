@@ -1,0 +1,8 @@
+defaults:
+  - _self_
+  - ecs: dev-hoi
+  - task: base
+  - ecr_pusher: dev-hoi
+
+push: true
+follow_log: true

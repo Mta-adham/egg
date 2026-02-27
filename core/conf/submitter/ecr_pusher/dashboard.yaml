@@ -1,0 +1,5 @@
+account_id: "739526891852"
+region: "eu-west-1"
+repo_name: "eggseer-dashboard"
+tag: "fargate-hoidev"
+dockerfile_pth: "docker_images/eggseer-dashboard/Dockerfile"

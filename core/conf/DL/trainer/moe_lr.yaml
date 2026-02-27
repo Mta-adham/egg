@@ -1,0 +1,73 @@
+data_module:
+    data_module_name: PredEmbedDataModule
+    data_module_kwargs:
+        source_configs:
+            # - "b31_8ms"  # SANDY, EARLY
+            # - "b32_8ms"  # SANDY, EARLY
+            # - "b33_8ms"  # SANDY, EARLY
+            - "b34_8ms"  # DKW, FULL
+            - "b35_8ms"  # DKW, FULL
+            - "b36_8ms"  # DKW, FULL
+            - "b37_8ms"  # DKW, FULL
+            # - "b38_8ms"  # DKW, EARLY
+            - "b40_8ms"  # DKW, FULL
+            - "b41_8ms"  # DKW, FULL
+            - "b42_8ms_DKW"  # DKW, FULL
+            - "b42_8ms_LSL_CLASSIC"  # LSL, FULL
+            - "b43_8ms_LSL_CLASSIC_zero"  # LSL, FULL
+            - "b44_8ms_SANDY_zero"  # SANDY, FULL
+            # - "b47_8ms"  # SANDY, EARLY
+            # - "b48_8ms"  # SANDY, EARLY
+            # - "b49_8ms"  # SANDY, EARLY
+            # - "b54_8ms_combined"  # SANDY, EARLY
+            # - "b59_8ms"  # SANDY, EARLY
+            # - "b60_8ms"  # SANDY, EARLY
+            # - "b63_8ms"  # SANDY, EARLY
+            - "b65_8ms"  # SANDY, FULL
+            - "b66_8ms"  # VALO, FULL
+        target_configs:
+            - "b31_8ms"
+            # - "b54_8ms_combined"  # SANDY, EARLY
+            # - "b44_8ms_SANDY_zero"
+            - "b67_8ms"
+        reprocess: false
+        forced_reload: false
+        norm_axis: [0]
+        batch_size: 64
+        num_workers: 8
+        ts_config_kwargs:
+            t_start_day: 4.5
+            t_end_day: 10.5
+            t_step_hour: 3
+            # t_start_day: 4.3
+            # t_end_day: 6.8
+            # t_step_hour: 3
+
+model:
+    model_name: LitMixtureOfExperts
+    lr: 2e-4
+    weight_decay: 0.1
+    model_kwargs:
+        T: 49  # 21 for EARLY, or 49 for FULL
+        W: 216
+        num_experts: 16
+        k: 8
+        lb_loss_coef: 5e-3
+        lr_epoch_step: 100
+        seed: 0
+        bvae_chkpt_path: "s3://omegga-testdata/DL/all_logs/Recon/UnlabeledEmbeddings/LitBVAE_From32to67_beta1e-3_bce0_lr=2e-04_alpha=1e-01_seed=0/version_0/checkpoints/epoch=599-step=1427400.ckpt"
+
+
+logger:
+    base_log_dir: s3://omegga-testdata/DL/all_logs/sexing
+    experiment: FurtherValidateNewModel
+    log_name_prefix: ""
+    log_dir: ${trainer.logger.base_log_dir}/${trainer.logger.experiment}
+
+
+lit_trainer:
+    accelerator: cpu
+    max_epochs: 800
+    log_every_n_steps: 10
+    gradient_clip_val: 1.0
+    gradient_clip_algorithm: norm

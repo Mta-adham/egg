@@ -1,0 +1,13 @@
+region_name: "eu-west-1"
+cluster_name: "arn:aws:ecs:eu-west-1:739526891852:cluster/omegga_ml_ops"
+task_definition: "eggseer-gpu:15"
+subnets:
+  - "subnet-0d40739c9718325c2"
+security_groups:
+  - "sg-0afe08cdf0c4be54e"
+  - "sg-08b8940e1e3e3ac7f"
+awslogs_group: "/ecs/eggseer_test"
+awslogs_stream_prefix: "ecs"
+container_name: "eggseer-gpu"
+launchType: "EC2"
+assignPublicIp: false

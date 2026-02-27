@@ -1,0 +1,5 @@
+batch: 54
+integration_time_ms: 8
+data_path: "omegga-sexed-data/custom_data/54/"
+select_trolleys:
+  - 1

@@ -1,0 +1,7 @@
+avgteflon_denoising: true
+batch: 44
+egg_breed: SANDY
+filter_nonzero_offset_error: zero
+integration_time_ms: 12
+max_auc: 1000
+min_auc: 1

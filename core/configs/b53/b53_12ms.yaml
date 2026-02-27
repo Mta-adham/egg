@@ -1,0 +1,4 @@
+batch: 53
+integration_time_ms: 12
+skip_transmission_filter: true
+min_auc: 10

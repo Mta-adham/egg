@@ -1,0 +1,84 @@
+data_module:
+    data_module_name: EggRNNDataModule
+    data_module_kwargs:
+        source_configs:
+            - b31_8ms_avgteflon  # SANDY, EARLY
+            - b32_8ms_avgteflon  # SANDY, EARLY
+            - b33_8ms_avgteflon  # SANDY, EARLY
+            - b34_8ms_avgteflon
+            - b35_8ms_avgteflon
+            - b36_8ms_avgteflon
+            - b38_8ms_avgteflon  # DKW, EARLY
+            - b37_8ms_avgteflon
+            - b40_8ms_avgteflon
+            - b41_8ms_avgteflon
+            - b42_8ms_DKW_avgteflon
+            - b42_8ms_LSL_CLASSIC_avgteflon
+            - b43_8ms_LSL_CLASSIC_zero_avgteflon
+            - b44_8ms_SANDY_zero_avgteflon
+            - b47_8ms_avgteflon  # SANDY, EARLY
+            - b48_8ms_avgteflon  # SANDY, EARLY
+            - b49_8ms_avgteflon  # SANDY, EARLY
+            - b50_8ms_avgteflon  # DKW, EARLY
+            - b51_8ms_avgteflon  # DKW, EARLY
+            - b54_8ms_combined_avgteflon  # SANDY, EARLY
+            - b59_8ms_avgteflon  # SANDY, EARLY
+            - b60_8ms_avgteflon  # SANDY, EARLY
+            - b63_8ms_avgteflon  # SANDY, EARLY
+            - b65_8ms_avgteflon
+            - b66_8ms_avgteflon
+            - b67_8ms_avgteflon
+            # - b68_8ms_avgteflon
+            - b70_8ms_avgteflon
+        target_configs:
+            # - b42_8ms_LSL_CLASSIC_avgteflon
+            # - b43_8ms_LSL_CLASSIC_zero_avgteflon
+            # - b44_8ms_SANDY_zero_avgteflon
+            # - b54_8ms_combined_avgteflon  # SANDY, EARLY
+            # - b65_8ms_avgteflon
+            # - b34_8ms_avgteflon
+            # - b35_8ms_avgteflon
+            # - b66_8ms_avgteflon
+            # - b67_8ms_avgteflon
+            - b68_8ms_avgteflon
+            # - b70_8ms_avgteflon
+            # - b31_8ms_avgteflon  # SANDY, EARLY
+            # - b32_8ms_avgteflon  # SANDY, EARLY
+            # - b33_8ms_avgteflon  # SANDY, EARLY
+        norm_axis: [0]
+        feature_shape: "NCW"
+        filter_sex: true
+        batch_size: 64
+        num_workers: 8
+
+model:
+    model_name: LitLinearTransformer
+    model_kwargs:
+        C: 2
+        W: 54
+        d_model: 32
+        dropout: 0.2
+        activation: relu
+        max_time: 12.0
+        pos_base: 16
+        lr: 1e-3
+        lr_epoch_step: 50
+        weight_decay: 1e-1
+        seed: 0
+
+logger:
+    project: TransformerLOBO
+    model_tag: "LinearAvgReluAttend"
+    litmodule_code_path: "core/DL/litmodules/lit_linear_transformer.py"
+    model_code_path: "core/DL/litmodules/lit_linear_transformer.py"
+    trainer_config_path: "core/conf/DL/trainer/linear_transformer.yaml"
+    log_model: true
+    extra_configs:
+        Architecture: "LinearTransformer"
+        target_domain: b68_8ms_avgteflon
+lit_trainer:
+    accelerator: gpu
+    max_epochs: 500
+    log_every_n_steps: 10
+    gradient_clip_val: 1.0
+    gradient_clip_algorithm: norm

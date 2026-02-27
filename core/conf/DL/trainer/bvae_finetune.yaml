@@ -1,0 +1,82 @@
+data_module:
+    data_module_name: EggReconDataModule
+    data_module_kwargs:
+        source_configs:
+            - "b31_8ms_avgteflon"  # SANDY, EARLY
+            - "b32_8ms_avgteflon"  # SANDY, EARLY
+            - "b33_8ms_avgteflon"  # SANDY, EARLY
+            - "b34_8ms_avgteflon"  # DKW, FULL
+            - "b35_8ms_avgteflon"  # DKW, FULL
+            - "b36_8ms_avgteflon"  # DKW, FULL
+            - "b37_8ms_avgteflon"  # DKW, FULL
+            - "b38_8ms_avgteflon"  # DKW, EARLY
+            - "b40_8ms_avgteflon"  # DKW, FULL
+            - "b41_8ms_avgteflon"  # DKW, FULL
+            - "b42_8ms_DKW_avgteflon"  # DKW, FULL
+            - "b42_8ms_LSL_CLASSIC_avgteflon"  # LSL, FULL
+            - "b43_8ms_LSL_CLASSIC_zero_avgteflon"  # LSL, FULL
+            - "b44_8ms_SANDY_zero_avgteflon"  # SANDY, FULL
+            - "b47_8ms_avgteflon"  # SANDY, EARLY
+            - "b48_8ms_avgteflon"  # SANDY, EARLY
+            - "b49_8ms_avgteflon"  # SANDY, EARLY
+            - "b50_8ms_avgteflon"  # DKW, EARLY
+            - "b51_8ms_avgteflon"  # DKW, EARLY
+            - "b59_8ms_avgteflon"  # SANDY, EARLY
+            - "b60_8ms_avgteflon"  # SANDY, EARLY
+            - "b63_8ms_avgteflon"  # SANDY, EARLY
+            - "b65_8ms_avgteflon"  # SANDY, FULL
+            - "b66_8ms_avgteflon"  # VALO, FULL
+            - "b67_8ms_avgteflon"  # VALO, FULL
+            - "b68_8ms_avgteflon"  # DKW, FULL
+            - "b70_8ms_avgteflon"  # DKW, FULL
+            - "b72_8ms_avgteflon"  # SANDY, FULL
+            - "b73_8ms_avgteflon"  # LSL, FULL
+            - "b75_8ms_avgteflon"  # LSL_CLASSIC, FULL
+            - "b81_8ms_avgteflon"  # DKW, FULL
+            - "b82_8ms_avgteflon"  # DKW, FULL
+            - "b83_8ms_avgteflon"  # DKW, FULL
+            - "b84_8ms_avgteflon"  # DKW, FULL
+        target_configs:
+            - "b54_8ms_combined_avgteflon"  # SANDY, EARLY
+            # - "b35_8ms"
+            # - "b31_8ms_avgteflon"
+        reprocess: false
+        forced_reload: false
+        norm_axis: [0, 2, 3]
+        batch_size: 64
+        num_workers: 8
+        ts_config_kwargs:
+            t_start_day: 4.3
+            t_end_day: 6.8
+            t_step_hour: 3
+
+model:
+    model_name: LitBVAE
+    load_pretrained_path: omegga_gmbh/BaseEmbeddingModel/model-2q0phnpm:v0
+    load_pretrained_path_type: wandb
+    model_kwargs:
+        lr: 1e-4
+        weight_decay: 0.0
+        beta: 1e-3
+        latent_dim: 128
+        lr_epoch_step: 20
+        seed: 0
+
+logger:
+    project: EmbeddingModel
+    run_name: b81-84
+    log_model: true  # true, false or "all": log every epoch
+    scripts_to_save:
+        litmodule_code_path: "core/DL/litmodules/lit_bvae.py"
+        model_code_path: "core/DL/networks/bvae.py"
+        trainer_config_path: "core/conf/DL/trainer/bvae_finetune.yaml"
+    extra_configs:
+        Architecture: "BVAE"
+        LastBatch: "75"
+
+lit_trainer:
+    accelerator: gpu
+    max_epochs: 100  # 500
+    log_every_n_steps: 10
+    gradient_clip_val: 1.0
+    gradient_clip_algorithm: norm
